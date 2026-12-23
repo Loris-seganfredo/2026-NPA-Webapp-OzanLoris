@@ -24,17 +24,17 @@
     <v-row justify="center">
       <v-col cols="12" md="6" sm="8">
         <v-card border flat rounded="lg">
-          <v-card-title class="text-headline-small pt-6 px-6 text-wrap">
+          <v-card-title class="text-headline-small pt-5 pt-sm-6 px-4 px-sm-6 text-wrap" tag="h1">
             Créer un compte
           </v-card-title>
 
-          <v-card-subtitle class="px-6 pb-4 text-wrap">
+          <v-card-subtitle class="px-4 px-sm-6 pb-4 text-wrap">
             Créez votre compte pour ajouter vos recettes et gérer vos favoris.
           </v-card-subtitle>
 
           <v-divider />
 
-          <v-card-text class="pa-6">
+          <v-card-text class="pa-4 pa-sm-6">
             <v-form @submit.prevent>
               <v-text-field
                 v-model="email"
@@ -71,7 +71,7 @@
             </v-form>
           </v-card-text>
 
-          <v-card-actions class="px-6 pb-6">
+          <v-card-actions class="px-4 px-sm-6 pb-5 pb-sm-6">
             <v-btn
               prepend-icon="mdi-arrow-left"
               to="/compte"
