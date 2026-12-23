@@ -1,16 +1,22 @@
 <script setup>
   import { computed, ref } from 'vue'
+  import FiltresIngredients from '@/components/FiltresIngredients.vue'
   import ListeCatalogue from '@/components/ListeCatalogue.vue'
   import RechercheIngredient from '@/components/RechercheIngredient.vue'
   import { ingredients, recettes } from '@/data/catalogue.js'
+  import { creerFiltres, filtrerIngredients } from '@/utils/filtresIngredients.js'
   import { rechercherIngredients } from '@/utils/rechercheIngredients.js'
 
   // La sélection reste locale à cette page et revient sur Ingrédients à son ouverture.
   const ongletActif = ref('ingredients')
 
-  // La recherche reste en mémoire entre les onglets et concerne uniquement les ingrédients.
+  // Les critères restent sur la page même si on quitte temporairement l'onglet.
+  const filtres = ref(creerFiltres())
   const recherche = ref('')
-  const resultats = computed(() => rechercherIngredients(ingredients, recherche.value))
+
+  // Filtrer les correspondances permet de réinitialiser les critères sans perdre la recherche.
+  const correspondances = computed(() => rechercherIngredients(ingredients, recherche.value))
+  const resultats = computed(() => filtrerIngredients(correspondances.value, filtres.value))
 </script>
 
 <template>
@@ -31,7 +37,21 @@
     </v-tabs>
 
     <template v-if="ongletActif === 'ingredients'">
-      <RechercheIngredient v-model="recherche" :aucun-resultat="resultats.length === 0" />
+      <FiltresIngredients v-model="filtres">
+        <RechercheIngredient v-model="recherche" />
+      </FiltresIngredients>
+
+      <!-- Le lecteur d'écran annonce pourquoi la liste est vide sans déplacer le focus. -->
+      <div class="px-3 text-center" role="status">
+        <p v-if="correspondances.length === 0" class="mt-6">
+          Aucun ingrédient trouvé. Essayez un autre nom.
+        </p>
+
+        <p v-else-if="resultats.length === 0" class="mt-6">
+          Aucun ingrédient trouvé. Modifiez vos filtres.
+        </p>
+      </div>
+
       <ListeCatalogue v-if="resultats.length > 0" :elements="resultats" />
     </template>
 
