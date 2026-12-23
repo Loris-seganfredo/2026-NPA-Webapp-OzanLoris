@@ -1,12 +1,16 @@
 <script setup>
-  import { ref } from 'vue'
+  import { computed, ref } from 'vue'
   import ListeCatalogue from '@/components/ListeCatalogue.vue'
   import RechercheIngredient from '@/components/RechercheIngredient.vue'
   import { ingredients, recettes } from '@/data/catalogue.js'
+  import { rechercherIngredients } from '@/utils/rechercheIngredients.js'
 
   // La sélection reste locale à cette page et revient sur Ingrédients à son ouverture.
   const ongletActif = ref('ingredients')
+
+  // La recherche reste en mémoire entre les onglets et concerne uniquement les ingrédients.
   const recherche = ref('')
+  const resultats = computed(() => rechercherIngredients(ingredients, recherche.value))
 </script>
 
 <template>
@@ -27,8 +31,8 @@
     </v-tabs>
 
     <template v-if="ongletActif === 'ingredients'">
-      <RechercheIngredient v-model="recherche" />
-      <ListeCatalogue :elements="ingredients" />
+      <RechercheIngredient v-model="recherche" :aucun-resultat="resultats.length === 0" />
+      <ListeCatalogue v-if="resultats.length > 0" :elements="resultats" />
     </template>
 
     <ListeCatalogue v-else-if="ongletActif === 'recettes'" :elements="recettes" />
