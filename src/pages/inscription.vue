@@ -1,10 +1,12 @@
 <script setup>
   import { ref, watchEffect } from 'vue'
   import { useRouter } from 'vue-router'
+  import { useDisplay } from 'vuetify'
   import { useAuthStore } from '@/stores/auth'
 
   const authStore = useAuthStore()
   const router = useRouter()
+  const { xs } = useDisplay()
 
   const email = ref('')
   const password = ref('')
@@ -52,26 +54,46 @@
 
           <v-text-field
             v-model="password"
-            :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
             autocomplete="new-password"
             class="mb-3"
             label="Mot de passe"
             prepend-inner-icon="mdi-lock-outline"
             :type="showPassword ? 'text' : 'password'"
             variant="outlined"
-            @click:append-inner="showPassword = !showPassword"
-          />
+          >
+            <template #append-inner>
+              <v-btn
+                :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                density="compact"
+                :icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                size="small"
+                variant="text"
+                @click.stop="showPassword = !showPassword"
+                @mousedown.stop.prevent
+              />
+            </template>
+          </v-text-field>
 
           <v-text-field
             v-model="passwordConfirmation"
-            :append-inner-icon="showPasswordConfirmation ? 'mdi-eye-off' : 'mdi-eye'"
             autocomplete="new-password"
-            label="Confirmer le mot de passe"
+            :label="xs ? 'Confirmation' : 'Confirmer le mot de passe'"
             prepend-inner-icon="mdi-lock-check-outline"
             :type="showPasswordConfirmation ? 'text' : 'password'"
             variant="outlined"
-            @click:append-inner="showPasswordConfirmation = !showPasswordConfirmation"
-          />
+          >
+            <template #append-inner>
+              <v-btn
+                :aria-label="showPasswordConfirmation ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'"
+                density="compact"
+                :icon="showPasswordConfirmation ? 'mdi-eye-off' : 'mdi-eye'"
+                size="small"
+                variant="text"
+                @click.stop="showPasswordConfirmation = !showPasswordConfirmation"
+                @mousedown.stop.prevent
+              />
+            </template>
+          </v-text-field>
         </v-form>
       </v-card-text>
 
