@@ -1,11 +1,75 @@
+<script setup>
+  import { onMounted } from 'vue'
+  import RecipeCard from '@/components/RecipeCard.vue'
+  import { useRecipesStore } from '@/stores/recipes'
+
+  const recipesStore = useRecipesStore()
+
+  const sloganWords = ['Mangez', 'Vos', 'Restes']
+
+  onMounted(() => {
+    recipesStore.fetchFeaturedRecipes()
+  })
+</script>
+
 <template>
-  <v-container class="py-12">
-    <v-row justify="center">
-      <v-col cols="12" md="8">
-        <h1 class="text-h3 mb-4">Qu'est-ce qu'on mange froid ?</h1>
-        <p class="text-body-1">Projet de recettes froides et de frigo virtuel.</p>
-        <p class="text-body-2 mt-6">Atelier WebApp — DIVTEC · Ozan et Loris</p>
-      </v-col>
-    </v-row>
+  <v-container class="fill-height py-2">
+    <v-sheet
+      class="d-flex flex-column justify-space-evenly w-100 fill-height ga-3"
+      color="transparent"
+    >
+      <h1 class="d-sr-only">Mangez vos restes</h1>
+
+      <v-alert
+        v-if="recipesStore.error"
+        density="compact"
+        type="error"
+        variant="tonal"
+      >
+        {{ recipesStore.error }}
+      </v-alert>
+
+      <v-row
+        v-for="(word, index) in sloganWords"
+        :key="word"
+        align="center"
+        class="flex-grow-0"
+        justify="space-around"
+        no-gutters
+      >
+        <v-col
+          cols="12"
+          md="5"
+          :order-sm="index % 2 === 0 ? 1 : 2"
+          sm="6"
+        >
+          <v-skeleton-loader
+            v-if="recipesStore.loading"
+            border
+            class="mx-auto"
+            max-width="300"
+            rounded="lg"
+            type="image, list-item"
+          />
+
+          <RecipeCard
+            v-else-if="recipesStore.featuredRecipes[index]"
+            :recipe="recipesStore.featuredRecipes[index]"
+          />
+        </v-col>
+
+        <v-col
+          class="d-flex justify-center"
+          cols="12"
+          md="5"
+          :order-sm="index % 2 === 0 ? 2 : 1"
+          sm="6"
+        >
+          <p class="text-display-small text-sm-display-medium text-md-display-large font-weight-medium text-center">
+            {{ word }}
+          </p>
+        </v-col>
+      </v-row>
+    </v-sheet>
   </v-container>
 </template>
