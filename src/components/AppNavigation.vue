@@ -12,8 +12,10 @@
 </script>
 
 <template>
-  <nav class="d-flex justify-end pa-3">
-    <v-sheet border class="d-flex" rounded>
+  <v-app-bar color="transparent" flat tag="nav">
+    <v-spacer />
+
+    <v-sheet border class="d-flex me-3" rounded>
       <template v-if="mdAndUp">
         <v-btn
           v-for="item in items"
@@ -39,5 +41,5 @@
         />
       </template>
     </v-sheet>
-  </nav>
+  </v-app-bar>
 </template>
