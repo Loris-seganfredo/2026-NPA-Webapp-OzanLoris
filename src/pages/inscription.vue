@@ -22,7 +22,7 @@
             Créer un compte
           </v-card-title>
 
-          <v-card-subtitle class="px-6 pb-4">
+          <v-card-subtitle class="px-6 pb-4 text-wrap">
             Créez votre compte pour ajouter vos recettes et gérer vos favoris.
           </v-card-subtitle>
 
