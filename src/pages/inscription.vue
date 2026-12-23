@@ -1,10 +1,16 @@
 <script setup>
-  import { watchEffect } from 'vue'
+  import { ref, watchEffect } from 'vue'
   import { useRouter } from 'vue-router'
   import { useAuthStore } from '@/stores/auth'
 
   const authStore = useAuthStore()
   const router = useRouter()
+
+  const email = ref('')
+  const password = ref('')
+  const passwordConfirmation = ref('')
+  const showPassword = ref(false)
+  const showPasswordConfirmation = ref(false)
 
   watchEffect(() => {
     if (authStore.isAuthenticated) {
@@ -18,7 +24,7 @@
     <v-row justify="center">
       <v-col cols="12" md="6" sm="8">
         <v-card border flat rounded="lg">
-          <v-card-title class="text-headline-small pt-6 px-6">
+          <v-card-title class="text-headline-small pt-6 px-6 text-wrap">
             Créer un compte
           </v-card-title>
 
@@ -29,13 +35,40 @@
           <v-divider />
 
           <v-card-text class="pa-6">
-            <v-alert
-              density="compact"
-              type="info"
-              variant="tonal"
-            >
-              Les champs du formulaire d’inscription seront ajoutés dans l’étape suivante.
-            </v-alert>
+            <v-form @submit.prevent>
+              <v-text-field
+                v-model="email"
+                autocomplete="email"
+                class="mb-3"
+                label="Adresse e-mail"
+                prepend-inner-icon="mdi-email-outline"
+                type="email"
+                variant="outlined"
+              />
+
+              <v-text-field
+                v-model="password"
+                :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                autocomplete="new-password"
+                class="mb-3"
+                label="Mot de passe"
+                prepend-inner-icon="mdi-lock-outline"
+                :type="showPassword ? 'text' : 'password'"
+                variant="outlined"
+                @click:append-inner="showPassword = !showPassword"
+              />
+
+              <v-text-field
+                v-model="passwordConfirmation"
+                :append-inner-icon="showPasswordConfirmation ? 'mdi-eye-off' : 'mdi-eye'"
+                autocomplete="new-password"
+                label="Confirmer le mot de passe"
+                prepend-inner-icon="mdi-lock-check-outline"
+                :type="showPasswordConfirmation ? 'text' : 'password'"
+                variant="outlined"
+                @click:append-inner="showPasswordConfirmation = !showPasswordConfirmation"
+              />
+            </v-form>
           </v-card-text>
 
           <v-card-actions class="px-6 pb-6">
