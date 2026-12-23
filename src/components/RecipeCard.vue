@@ -15,7 +15,7 @@
     max-width="300"
     rounded="lg"
   >
-    <v-responsive class="position-relative" height="210">
+    <v-responsive class="position-relative" height="clamp(84px, 18svh, 200px)">
       <v-img
         v-if="recipe.photo"
         :alt="recipe.nom"
@@ -29,7 +29,7 @@
         class="d-flex flex-column align-center justify-center fill-height"
         color="surface-variant"
       >
-        <v-icon icon="mdi-image-outline" size="44" />
+        <v-icon icon="mdi-image-outline" size="40" />
         <span class="text-body-medium mt-1">Photo #{{ recipe.id }}</span>
       </v-sheet>
 
@@ -47,8 +47,8 @@
 
     <v-divider />
 
-    <v-card-text class="pa-3">
-      <div class="text-title-medium text-truncate">
+    <v-card-text class="pa-2 pa-sm-3">
+      <div class="text-title-small text-sm-title-medium text-truncate">
         {{ recipe.nom }}
       </div>
     </v-card-text>

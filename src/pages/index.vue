@@ -15,7 +15,7 @@
 <template>
   <v-container class="fill-height py-2">
     <v-sheet
-      class="d-flex flex-column justify-space-evenly w-100 fill-height ga-3"
+      class="d-flex flex-column justify-space-evenly w-100 fill-height ga-2"
       color="transparent"
     >
       <h1 class="d-sr-only">Mangez vos restes</h1>
@@ -38,9 +38,9 @@
         no-gutters
       >
         <v-col
-          cols="12"
+          cols="7"
           md="5"
-          :order-sm="index % 2 === 0 ? 1 : 2"
+          :order="index % 2 === 0 ? 1 : 2"
           sm="6"
         >
           <v-skeleton-loader
@@ -59,13 +59,13 @@
         </v-col>
 
         <v-col
-          class="d-flex justify-center"
-          cols="12"
+          class="d-flex justify-center px-2"
+          cols="5"
           md="5"
-          :order-sm="index % 2 === 0 ? 2 : 1"
+          :order="index % 2 === 0 ? 2 : 1"
           sm="6"
         >
-          <p class="text-display-small text-sm-display-medium text-md-display-large font-weight-medium text-center">
+          <p class="text-headline-small text-sm-display-medium text-md-display-large font-weight-medium text-center my-0">
             {{ word }}
           </p>
         </v-col>
