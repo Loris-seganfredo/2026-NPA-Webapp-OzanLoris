@@ -1,5 +1,7 @@
 <template>
   <v-app>
+    <AppNavigation />
+
     <v-main>
       <router-view />
     </v-main>
@@ -7,5 +9,5 @@
 </template>
 
 <script setup>
-  //
+  import AppNavigation from '@/components/AppNavigation.vue'
 </script>
