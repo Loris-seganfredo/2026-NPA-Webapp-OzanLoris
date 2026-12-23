@@ -2,10 +2,6 @@
   import { useTemplateRef } from 'vue'
   import { useDisplay } from 'vuetify'
 
-  defineProps({
-    aucunResultat: Boolean,
-  })
-
   // La page garde la saisie quand on passe d'un onglet à l'autre.
   const recherche = defineModel({ type: String, required: true })
   const champ = useTemplateRef('champ')
@@ -23,18 +19,18 @@
     v-model="recherche"
     aria-label="Rechercher un ingrédient"
     autocomplete="off"
-    class="mx-3 mx-sm-0 mt-4"
+    class="flex-grow-1"
     color="primary"
     hide-details
     inputmode="search"
-    :placeholder="xs ? 'Rechercher…' : 'Rechercher un ingrédient'"
+    :placeholder="xs ? 'Chercher…' : 'Rechercher un ingrédient'"
     variant="outlined"
     @keydown.esc="effacer"
   >
     <!-- L'étiquette reste visible sans faire partie du texte recherché. -->
     <template #prepend-inner>
       <v-icon icon="mdi-magnify" />
-      <v-chip class="mx-2" color="primary" size="small">@Ingrédient</v-chip>
+      <v-chip class="mx-1 mx-sm-2" color="primary" size="small">@Ingrédient</v-chip>
     </template>
 
     <template #append-inner>
@@ -48,11 +44,4 @@
       />
     </template>
   </v-text-field>
-
-  <!-- Le lecteur d'écran annonce le message sans interrompre la saisie. -->
-  <div role="status">
-    <p v-if="aucunResultat" class="mt-6 px-3 text-center">
-      Aucun ingrédient trouvé. Essayez un autre nom.
-    </p>
-  </div>
 </template>
