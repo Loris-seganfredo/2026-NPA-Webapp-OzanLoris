@@ -4,18 +4,22 @@
       type: Object,
       required: true,
     },
+    imageHeight: {
+      type: String,
+      default: 'clamp(84px, 18svh, 200px)',
+    },
   })
 </script>
 
 <template>
   <v-card
     border
-    class="mx-auto"
+    class="mx-auto h-100"
     flat
     max-width="300"
     rounded="lg"
   >
-    <v-responsive class="position-relative" height="clamp(84px, 18svh, 200px)">
+    <v-responsive class="position-relative" :height="imageHeight">
       <v-img
         v-if="recipe.photo"
         :alt="recipe.nom"
@@ -48,7 +52,7 @@
     <v-divider />
 
     <v-card-text class="pa-2 pa-sm-3">
-      <div class="text-title-small text-sm-title-medium text-truncate">
+      <div class="text-title-small text-sm-title-medium text-wrap">
         {{ recipe.nom }}
       </div>
     </v-card-text>
