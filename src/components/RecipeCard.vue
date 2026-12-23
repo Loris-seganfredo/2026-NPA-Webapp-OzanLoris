@@ -1,0 +1,56 @@
+<script setup>
+  defineProps({
+    recipe: {
+      type: Object,
+      required: true,
+    },
+  })
+</script>
+
+<template>
+  <v-card
+    border
+    class="mx-auto"
+    flat
+    max-width="300"
+    rounded="lg"
+  >
+    <v-responsive class="position-relative" height="210">
+      <v-img
+        v-if="recipe.photo"
+        :alt="recipe.nom"
+        cover
+        height="100%"
+        :src="recipe.photo"
+      />
+
+      <v-sheet
+        v-else
+        class="d-flex flex-column align-center justify-center fill-height"
+        color="surface-variant"
+      >
+        <v-icon icon="mdi-image-outline" size="44" />
+        <span class="text-body-medium mt-1">Photo #{{ recipe.id }}</span>
+      </v-sheet>
+
+      <v-chip
+        class="position-absolute bottom-0 right-0 ma-2"
+        color="surface"
+        density="compact"
+        prepend-icon="mdi-clock-outline"
+        size="small"
+        variant="flat"
+      >
+        {{ recipe.duree }}
+      </v-chip>
+    </v-responsive>
+
+    <v-divider />
+
+    <v-card-text class="pa-3">
+      <div class="text-title-medium text-truncate">
+        {{ recipe.nom }}
+      </div>
+    </v-card-text>
+  </v-card>
+</template>
