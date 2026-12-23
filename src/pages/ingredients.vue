@@ -1,10 +1,12 @@
 <script setup>
   import { ref } from 'vue'
   import ListeCatalogue from '@/components/ListeCatalogue.vue'
+  import RechercheIngredient from '@/components/RechercheIngredient.vue'
   import { ingredients, recettes } from '@/data/catalogue.js'
 
   // La sélection reste locale à cette page et revient sur Ingrédients à son ouverture.
   const ongletActif = ref('ingredients')
+  const recherche = ref('')
 </script>
 
 <template>
@@ -24,7 +26,11 @@
       <v-tab value="recettes">Recettes</v-tab>
     </v-tabs>
 
-    <ListeCatalogue v-if="ongletActif === 'ingredients'" :elements="ingredients" />
+    <template v-if="ongletActif === 'ingredients'">
+      <RechercheIngredient v-model="recherche" />
+      <ListeCatalogue :elements="ingredients" />
+    </template>
+
     <ListeCatalogue v-else-if="ongletActif === 'recettes'" :elements="recettes" />
   </v-container>
 </template>
