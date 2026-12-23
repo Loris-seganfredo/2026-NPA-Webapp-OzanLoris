@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ingredients } from '../src/data/catalogue.js'
 import { compterFiltres, creerFiltres, filtrerIngredients, MAX_CALORIES } from '../src/utils/filtresIngredients.js'
+import { rechercherIngredients } from '../src/utils/rechercheIngredients.js'
 
 const exemples = [
   { nom: 'Fraise', categorie: 'Fruit', kcalPour100g: 38, tags: ['Végétarien', 'Végane'] },
@@ -52,4 +53,14 @@ test('Réinitialiser efface chaque critère et remet le compteur à zéro', () =
   assert.equal(compterFiltres(filtres), 4)
   assert.equal(compterFiltres(creerFiltres()), 0)
   assert.equal(creerFiltres().caloriesMax, MAX_CALORIES)
+})
+
+test('Réinitialiser les filtres retrouve uniquement les ingrédients recherchés', () => {
+  const correspondances = rechercherIngredients(ingredients, 'fra')
+  const filtres = { categories: ['Fruit'], tags: ['Végane'], caloriesMax: 38 }
+  const selection = filtrerIngredients(correspondances, filtres)
+  assert.deepEqual(selection.map(ingredient => ingredient.nom), ['Fraise'])
+
+  const apresReset = filtrerIngredients(correspondances, creerFiltres())
+  assert.deepEqual(apresReset.map(ingredient => ingredient.nom), ['Fraise', 'Framboise'])
 })
