@@ -1,5 +1,25 @@
+<script setup>
+  import { ref } from 'vue'
+
+  // La sélection reste locale à cette page et revient sur Ingrédients à son ouverture.
+  const ongletActif = ref('ingredients')
+</script>
+
 <template>
-  <v-container>
-    <h1 class="text-h5">Ingrédients et recettes</h1>
+  <v-container class="px-0 px-sm-4">
+    <h1 id="titre-catalogue" class="d-sr-only">Ingrédients et recettes</h1>
+
+    <!-- Les visiteurs voient aussi l'onglet Mes recettes. Seul son contenu sera privé. -->
+    <v-tabs
+      v-model="ongletActif"
+      aria-labelledby="titre-catalogue"
+      class="border-b"
+      color="primary"
+      grow
+    >
+      <v-tab value="ingredients">Ingrédients</v-tab>
+      <v-tab value="mes-recettes">Mes recettes</v-tab>
+      <v-tab value="recettes">Recettes</v-tab>
+    </v-tabs>
   </v-container>
 </template>
